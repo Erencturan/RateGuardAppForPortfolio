@@ -1,0 +1,30 @@
+# RateGuard – rate limiter config
+# Hot reload: edit and save; server reloads every 30s or POST /reload
+
+server:
+  port: 8081   # override with PORT=... if needed
+  read_timeout: 10s
+  write_timeout: 10s
+
+# Algorithm: token_bucket (smooth bursts) or sliding_window (strict sliding window)
+limiter: token_bucket
+
+limits:
+  defaults:
+    rps: 10
+    burst: 20
+
+  # Optional: global cap across all clients
+  global:
+    rps: 100
+    burst: 200
+
+  # Per client IP
+  per_ip:
+    rps: 20
+    burst: 40
+
+  # Per API key (X-API-Key header); omit to disable per-key limiting
+  per_key:
+    rps: 50
+    burst: 100

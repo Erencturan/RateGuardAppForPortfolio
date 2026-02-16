@@ -1,0 +1,6 @@
+/rateguard
+*.exe
+*.test
+vendor/
+.env
+*.local
